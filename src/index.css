@@ -1,0 +1,24 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f7f9;
+  color: #19323f;
+  line-height: 1.5;
+}
+
+button, input {
+  font: inherit;
+}
+
+a {
+  color: #146c70;
+}
+
+:focus-visible {
+  outline: 3px solid #207b8a;
+  outline-offset: 4px;
+}

@@ -1,0 +1,217 @@
+/* Constrain the content width while keeping the page responsive. */
+.app {
+  max-width: 800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  border-bottom: 1px solid #d9e2e5;
+  gap: 16px;
+}
+
+.site-name {
+  font-size: 1.2rem;
+  font-weight: 750;
+  text-decoration: none;
+  color: #19323f;
+}
+
+.site-header > a:last-child {
+  font-size: 0.85rem;
+}
+
+main {
+  flex: 1;
+  padding: 40px 0;
+}
+
+.panel, .drug-card {
+  background: white;
+  border: 1px solid #d9e2e5;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+h1, h2, p, dl {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: #536873;
+  margin-top: 8px;
+}
+
+form {
+  margin-top: 26px;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #aebfc6;
+  border-radius: 7px;
+  padding: 12px 14px;
+  letter-spacing: 0.04em;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 24px;
+  background: #146c70;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #10585c;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hint {
+  color: #536873;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.results {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.results-heading {
+  font-size: 1rem;
+}
+
+/* The Link component renders an anchor, styled here as a card. */
+.drug-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.drug-card:hover {
+  border-color: #146c70;
+  box-shadow: 0 4px 18px #19323f12;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.card-heading h2 {
+  font-size: 1.3rem;
+}
+
+.card-heading span, .card-action {
+  color: #146c70;
+}
+
+.drug-fields, .detail-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin-top: 20px;
+}
+
+dt {
+  font-size: 0.82rem;
+  color: #536873;
+  margin-bottom: 4px;
+}
+
+dd {
+  margin: 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.ndc {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-action {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 650;
+  margin-top: 22px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  color: #146c70;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.detail-fields {
+  border-top: 1px solid #d9e2e5;
+  padding-top: 20px;
+}
+
+.message {
+  background: white;
+  border: 1px solid #d9e2e5;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.error {
+  color: #9b2929;
+  border-color: #efc8c8;
+}
+
+footer {
+  padding: 20px 0;
+  border-top: 1px solid #d9e2e5;
+  font-size: 0.8rem;
+  color: #536873;
+}
+
+/* Stack form controls and fields on narrow screens. */
+@media (max-width: 480px) {
+  .app { padding: 0 16px; }
+  .panel, .drug-card { padding: 20px; }
+  .search-row { flex-direction: column; }
+  .drug-fields, .detail-fields { grid-template-columns: 1fr; }
+}
